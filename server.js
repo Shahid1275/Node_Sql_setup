@@ -1,18 +1,30 @@
-import express from "express";
-import dotenv from "dotenv";
-import cors from "cors";
-import itemsRoutes from "./routes/itemsRoutes.js";
-
-dotenv.config();
+const mysql = require('mysql2');
+const express = require('express');
 const app = express();
 
-app.use(cors());
+// MySQL connection
+const connection = mysql.createConnection({
+  host: 'localhost',
+  user: 'root',
+  password: '',
+  database: 'test'
+});
+
+// Test connection
+connection.connect(err => {
+  if (err) {
+    console.error('Error connecting to MySQL:', err);
+    return;
+  }
+  console.log('Connected to MySQL database');
+});
+
 app.use(express.json());
 
-// Routes
-app.use("/items", itemsRoutes);
+app.get('/', (req, res) => {
+  res.send('SQL Server Running');
+});
 
-// Start server
-app.listen(process.env.PORT, () => {
-  console.log(`🚀 Server running on port ${process.env.PORT}`);
+app.listen(3001, () => {
+  console.log('MySQL server running on port 3001');
 });
